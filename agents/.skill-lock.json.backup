@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "skills": {
+    "spec-driven": {
+      "name": "spec-driven",
+      "source": "local",
+      "contentHash": "69867b0e19be1fb556d2e697f0f18f1de0363d1aa2de9d36754d5b107156357c",
+      "installedAt": "2026-04-03T20:04:31.171Z",
+      "updatedAt": "2026-04-03T20:04:31.230Z",
+      "agents": [
+        "codex",
+        "opencode"
+      ],
+      "method": "copy",
+      "global": false
+    },
+    "subagent-creator": {
+      "name": "subagent-creator",
+      "source": "local",
+      "contentHash": "bef6b5a9f23b3186af259c1041c2561e9af15fa94810009d72d775bb217aa3ca",
+      "installedAt": "2026-04-03T20:45:01.299Z",
+      "updatedAt": "2026-04-03T20:45:01.310Z",
+      "agents": [
+        "cursor",
+        "claude-code"
+      ],
+      "method": "copy",
+      "global": false
+    }
+  }
+}
