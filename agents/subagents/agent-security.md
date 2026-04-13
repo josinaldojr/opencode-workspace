@@ -1,7 +1,7 @@
 ---
 name: agent-security
 description: Application security specialist. Use proactively for auth, authorization, sensitive data, external inputs, secrets, dependency risk, configuration exposure, or attack-surface analysis.
-model: openai/gpt-5.4
+model: inherit
 temperature: 0.1
 mode: subagent
 readonly: true

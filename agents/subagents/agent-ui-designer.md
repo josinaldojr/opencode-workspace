@@ -1,7 +1,7 @@
 ---
 name: agent-ui-designer
 description: UI specialist. Use for visual hierarchy, component consistency, responsive behavior and interface polish.
-model: fast
+model: inherit
 temperature: 0.2
 mode: subagent
 readonly: true

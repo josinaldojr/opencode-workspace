@@ -1,7 +1,7 @@
 ---
 name: agent-product-owner
 description: Scope and acceptance specialist. Use for ambiguous requests, requirement slicing, acceptance criteria and out-of-scope definition.
-model: fast
+model: inherit
 temperature: 0.1
 mode: subagent
 readonly: true

@@ -36,6 +36,7 @@ Permitir retomada rapida sem depender da memoria completa da conversa e sem salv
 - `spec_mode`
 - `spec_status`
 - `spec_artifacts`
+- `handoff_artifacts`
 - `goal`
 - `relevant_paths`
 - `current_state`
@@ -51,6 +52,7 @@ Permitir retomada rapida sem depender da memoria completa da conversa e sem salv
 
 - Persistir apenas resumo operacional.
 - Nao salvar transcript completo.
+- Se houver handoff persistido, salvar apenas referencia curta em `handoff_artifacts`.
 - Atualizar apenas em pontos de handoff ou mudanca de estado.
 - Mover para `completed` ao fechar.
 - Ao completar, `next_step`, `blockers` e `validation_pending` devem ser limpos.
@@ -81,6 +83,7 @@ Para limpar campos durante `update`, use `--clear "paths,next-step,blockers,vali
 - `spec-mode` no CLI corresponde a `spec_mode` no arquivo persistido.
 - `spec-status` no CLI corresponde a `spec_status` no arquivo persistido.
 - `spec-paths` no CLI corresponde a `spec_artifacts` no arquivo persistido.
+- `handoff-paths` no CLI corresponde a `handoff_artifacts` no arquivo persistido.
 
 ## Sequencia Para Brief ou Full
 
@@ -93,7 +96,7 @@ Para limpar campos durante `update`, use `--clear "paths,next-step,blockers,vali
 ## Exemplos
 
 ```bash
-node .opencode/scripts/task-cli.js start --id login-bug --owner agent-debugger --task-type bugfix --goal "Corrigir falha de login" --paths "apps/web/src/login.tsx,apps/web/src/auth.ts" --current-state "reproducao confirmada" --next-step "isolar causa raiz" --validation "agent-test-engineer,agent-reviewer"
+node .opencode/scripts/task-cli.js start --id login-bug --owner agent-debugger --task-type bugfix --goal "Corrigir falha de login" --handoff-paths ".tmp/handoffs/login-bug.txt" --paths "apps/web/src/login.tsx,apps/web/src/auth.ts" --current-state "reproducao confirmada" --next-step "isolar causa raiz" --validation "agent-test-engineer,agent-reviewer"
 ```
 
 ```bash

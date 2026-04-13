@@ -11,7 +11,7 @@ Este workspace prioriza respostas mais rapidas e menor custo de contexto.
 - Todo handoff deve usar o contrato compartilhado em `.opencode/docs/handoff-contract.md`.
 - Use `fast` para triagem, discovery, docs e tarefas editoriais.
 - Preserve `openai/gpt-5.4` para implementacao, validacao de regressao, revisao critica, seguranca e orquestracao.
-- Evite dependencias locais em `.opencode`.
+- Evite dependencias locais, manifests e lockfiles em `.opencode`.
 - Prefira scripts zero-dependency.
 - Evite indexar ou vasculhar `node_modules`, `dist`, `build`, `.git` e `.tmp` sem necessidade.
 

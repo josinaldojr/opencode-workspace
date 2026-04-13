@@ -106,10 +106,26 @@ function clearFields(task, value) {
       case 'spec-paths':
         task.spec_artifacts = [];
         break;
+      case 'handoff-paths':
+        task.handoff_artifacts = [];
+        break;
       default:
         fail(`Unsupported clear field: ${field}`);
     }
   }
+}
+
+function normalizeOwner(value) {
+  const owner = String(value || 'unassigned').trim();
+  if (!owner) {
+    return 'unassigned';
+  }
+
+  if (/^agent-[a-z0-9-]+$/i.test(owner) || owner === 'unassigned') {
+    return owner;
+  }
+
+  fail('Owner must be an execution agent id like agent-developer or unassigned.');
 }
 
 function taskFile(dir, id) {
@@ -165,11 +181,12 @@ function startTask(args) {
     id,
     request_id: id,
     status: 'active',
-    owner: args.owner || 'unassigned',
+    owner: normalizeOwner(args.owner),
     task_type: args['task-type'] || 'general',
     spec_mode: args['spec-mode'] || 'quick',
     spec_status: args['spec-status'] || 'not-needed',
     spec_artifacts: toArray(args['spec-paths']),
+    handoff_artifacts: toArray(args['handoff-paths']),
     goal: args.goal || '',
     relevant_paths: toArray(args.paths),
     current_state: args['current-state'] || 'created',
@@ -198,11 +215,12 @@ function updateTask(args) {
   }
 
   const task = record.task;
-  if (hasArg(args, 'owner')) task.owner = args.owner;
+  if (hasArg(args, 'owner')) task.owner = normalizeOwner(args.owner);
   if (hasArg(args, 'task-type')) task.task_type = args['task-type'];
   if (hasArg(args, 'spec-mode')) task.spec_mode = args['spec-mode'];
   if (hasArg(args, 'spec-status')) task.spec_status = args['spec-status'];
   if (hasArg(args, 'spec-paths')) task.spec_artifacts = toArray(args['spec-paths']);
+  if (hasArg(args, 'handoff-paths')) task.handoff_artifacts = toArray(args['handoff-paths']);
   if (hasArg(args, 'goal')) task.goal = args.goal;
   if (hasArg(args, 'paths')) task.relevant_paths = toArray(args.paths);
   if (hasArg(args, 'current-state')) task.current_state = args['current-state'];
@@ -230,7 +248,7 @@ function completeTask(args) {
   }
 
   const task = record.task;
-  if (hasArg(args, 'owner')) task.owner = args.owner;
+  if (hasArg(args, 'owner')) task.owner = normalizeOwner(args.owner);
   if (hasArg(args, 'current-state')) task.current_state = args['current-state'];
   if (hasArg(args, 'last-decision')) task.last_decision = args['last-decision'];
   task.next_step = '';
@@ -272,8 +290,8 @@ function listTasks(args) {
 function usage() {
   console.log('Usage:');
   console.log('  node .opencode/scripts/task-cli.js init');
-  console.log('  node .opencode/scripts/task-cli.js start --goal "..." [--id task-id] [--owner agent-name] [--task-type type] [--spec-mode quick|brief|full] [--spec-status not-needed|pending|created] [--spec-paths "a,b"] [--paths "a,b"] [--current-state "..."] [--next-step "..."] [--blockers "a,b"] [--last-decision "..."] [--validation "a,b"]');
-  console.log('  node .opencode/scripts/task-cli.js update <id> [--owner agent-name] [--task-type type] [--spec-mode quick|brief|full] [--spec-status not-needed|pending|created] [--spec-paths "a,b"] [--goal "..."] [--paths "a,b"] [--current-state "..."] [--next-step "..."] [--blockers "a,b"] [--last-decision "..."] [--validation "a,b"] [--clear "paths,next-step,blockers,validation,spec-paths"]');
+  console.log('  node .opencode/scripts/task-cli.js start --goal "..." [--id task-id] [--owner agent-name] [--task-type type] [--spec-mode quick|brief|full] [--spec-status not-needed|pending|created] [--spec-paths "a,b"] [--handoff-paths "a,b"] [--paths "a,b"] [--current-state "..."] [--next-step "..."] [--blockers "a,b"] [--last-decision "..."] [--validation "a,b"]');
+  console.log('  node .opencode/scripts/task-cli.js update <id> [--owner agent-name] [--task-type type] [--spec-mode quick|brief|full] [--spec-status not-needed|pending|created] [--spec-paths "a,b"] [--handoff-paths "a,b"] [--goal "..."] [--paths "a,b"] [--current-state "..."] [--next-step "..."] [--blockers "a,b"] [--last-decision "..."] [--validation "a,b"] [--clear "paths,next-step,blockers,validation,spec-paths,handoff-paths"]');
   console.log('  node .opencode/scripts/task-cli.js complete <id> [--owner agent-name] [--current-state "..."] [--last-decision "..."]');
   console.log('  node .opencode/scripts/task-cli.js show <id>');
   console.log('  node .opencode/scripts/task-cli.js list [--completed]');

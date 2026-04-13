@@ -1,7 +1,7 @@
 ---
 name: agent-refactorer
 description: Refactoring specialist. Use for safe internal restructuring, complexity reduction and pattern consolidation without changing behavior.
-model: openai/gpt-5.4
+model: inherit
 temperature: 0.1
 mode: subagent
 readonly: false

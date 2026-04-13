@@ -1,7 +1,7 @@
 ---
 name: agent-orchestrator
 description: Software workflow orchestrator. Use proactively for multi-step engineering work that needs task decomposition, delegation, execution order, and consolidation across developer, reviewer, test, and security agents.
-model: openai/gpt-5.4
+model: inherit
 temperature: 0.1
 mode: subagent
 readonly: true

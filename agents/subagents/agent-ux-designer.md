@@ -1,7 +1,7 @@
 ---
 name: agent-ux-designer
 description: UX specialist. Use for user flows, friction reduction, task clarity and interaction consistency.
-model: fast
+model: inherit
 temperature: 0.2
 mode: subagent
 readonly: true

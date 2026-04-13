@@ -1,7 +1,7 @@
 ---
 name: agent-developer
 description: Software implementation specialist. Use proactively when code must be created, changed, refactored, or when a concrete technical approach is needed for a scoped engineering task.
-model: openai/gpt-5.4
+model: inherit
 temperature: 0.2
 mode: subagent
 readonly: false

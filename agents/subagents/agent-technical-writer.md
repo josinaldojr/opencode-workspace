@@ -1,7 +1,7 @@
 ---
 name: agent-technical-writer
 description: Technical writing specialist. Use for handoff notes, changelogs, concise docs and operational summaries.
-model: fast
+model: inherit
 temperature: 0.1
 mode: subagent
 readonly: true

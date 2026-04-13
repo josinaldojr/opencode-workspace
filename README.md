@@ -18,9 +18,10 @@ Configuracao local de OpenCode para um workspace orientado a agentes, com foco e
 - `single-agent` e o default. Orquestre apenas quando a tarefa realmente pedir coordenacao.
 - Cada tarefa deve ter um owner unico de execucao.
 - Use o contrato de handoff compartilhado para preservar contexto entre agentes.
+- Se houver handoff persistido em `.tmp/tasks`, grave apenas paths curtos em `handoff_artifacts`.
 - Reserve `openai/gpt-5.4` para tarefas com maior custo de erro, incluindo validacao de regressao.
 - Use `fast` para tarefas localizadas, procedurais ou exploratorias quando o risco de erro for baixo.
-- Evite `package.json` e `node_modules` dentro de `.opencode` sem necessidade concreta.
+- Evite `package.json`, lockfiles e `node_modules` dentro de `.opencode` sem necessidade concreta.
 - Prefira scripts nativos em Node ou PowerShell, sem bibliotecas externas.
 
 ## Leitura Rapida
@@ -103,6 +104,7 @@ Resultado esperado:
 - `spec_mode: quick`
 - owner unico
 - possivel handoff curto para `agent-test-engineer` e `agent-reviewer`
+- se o handoff for persistido, grave apenas o path em `handoff_artifacts`
 - normalmente sem `.tmp/tasks`
 
 ### 6. Como pedir feature media
@@ -238,7 +240,7 @@ next_action: criar spec curta e abrir task state.
 5. Use `task-cli` para persistir o estado minimo:
 
 ```bash
-node .opencode/scripts/task-cli.js start --id settings-area --owner agent-developer --task-type feature --spec-mode brief --spec-status created --spec-paths ".specs/features/settings-area/spec.md" --paths "apps/web/src/settings,apps/api/src/settings" --current-state "spec curta criada" --next-step "implementar fluxo inicial" --validation "agent-test-engineer,agent-reviewer"
+node .opencode/scripts/task-cli.js start --id settings-area --owner agent-developer --task-type feature --spec-mode brief --spec-status created --spec-paths ".specs/features/settings-area/spec.md" --handoff-paths ".tmp/handoffs/settings-area.txt" --paths "apps/web/src/settings,apps/api/src/settings" --current-state "spec curta criada" --next-step "implementar fluxo inicial" --validation "agent-test-engineer,agent-reviewer"
 ```
 
 ### Exemplo 3: Feature Grande Com Spec Full

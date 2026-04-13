@@ -16,6 +16,7 @@ Use este contrato em todo handoff entre agents. O objetivo e preservar contexto 
 - `task-state` e uma camada opcional de persistencia para pausa, retomada e fluxos multi-step.
 - `task-state` nao substitui handoff.
 - Quando os dois existirem, o mesmo `request_id` deve aparecer no handoff e no task record.
+- Se o task state guardar referencia ao handoff, persista apenas paths curtos em `handoff_artifacts`, nunca transcript.
 - Ordem recomendada: `dispatcher` define `request_id` -> handoff usa `request_id` -> `task-cli` persiste o mesmo id.
 
 ## Campos Obrigatorios
