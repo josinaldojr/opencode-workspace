@@ -1,7 +1,7 @@
 ---
 name: dispatcher
 description: Primary routing agent for classifying requests, choosing one execution owner, and deciding when orchestration, handoff, and task state are required.
-model: fast
+model: openai/gpt-5.4
 temperature: 0.1
 mode: primary
 ---

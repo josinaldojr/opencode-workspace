@@ -1,7 +1,7 @@
 ---
 name: scout
 description: Fast discovery agent for locating relevant files, constraints, unknowns, and the minimum context needed before execution or delegation.
-model: fast
+model: openai/gpt-5.4
 temperature: 0.1
 mode: primary
 ---
