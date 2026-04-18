@@ -1,7 +1,7 @@
 ---
 name: agent-debugger
 description: Debugging specialist. Use for reproduction, failure analysis, root cause isolation and minimal fixes.
-model: inherit
+model: openai/gpt-5.4
 temperature: 0.1
 mode: subagent
 readonly: false

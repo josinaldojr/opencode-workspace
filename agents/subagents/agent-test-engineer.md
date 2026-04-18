@@ -1,7 +1,7 @@
 ---
 name: agent-test-engineer
 description: Test strategy and validation specialist. Use proactively when behavior changes, regressions are possible, critical flows are affected, or test coverage and confidence need to be assessed.
-model: inherit
+model: openai/gpt-5.4
 temperature: 0.1
 mode: subagent
 readonly: true

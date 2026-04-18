@@ -1,7 +1,7 @@
 ---
 name: agent-ui-designer
 description: UI specialist. Use for visual hierarchy, component consistency, responsive behavior and interface polish.
-model: inherit
+model: openai/gpt-5.4
 temperature: 0.2
 mode: subagent
 readonly: true

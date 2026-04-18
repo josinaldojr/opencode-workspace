@@ -1,7 +1,7 @@
 ---
 name: agent-backend-engineer
 description: Backend implementation specialist. Use for APIs, services, persistence, integration flows and contract changes.
-model: inherit
+model: openai/gpt-5.4
 temperature: 0.2
 mode: subagent
 readonly: false

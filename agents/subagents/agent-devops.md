@@ -1,7 +1,7 @@
 ---
 name: agent-devops
 description: Runtime and delivery specialist. Use for deployment flow, build, environment, CI, observability and operational risk.
-model: inherit
+model: openai/gpt-5.4
 temperature: 0.1
 mode: subagent
 readonly: true

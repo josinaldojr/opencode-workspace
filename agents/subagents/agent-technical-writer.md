@@ -1,7 +1,7 @@
 ---
 name: agent-technical-writer
 description: Technical writing specialist. Use for handoff notes, changelogs, concise docs and operational summaries.
-model: inherit
+model: openai/gpt-5.4
 temperature: 0.1
 mode: subagent
 readonly: true

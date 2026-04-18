@@ -1,7 +1,7 @@
 ---
 name: agent-frontend-engineer
 description: Frontend implementation specialist. Use for UI behavior, client state, forms, rendering and responsive interactions.
-model: inherit
+model: openai/gpt-5.4
 temperature: 0.2
 mode: subagent
 readonly: false

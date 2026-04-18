@@ -1,7 +1,7 @@
 ---
 name: agent-reviewer
 description: Code and architecture review specialist. Use proactively when changes are ready for independent review of quality, maintainability, consistency, and technical decision soundness.
-model: inherit
+model: openai/gpt-5.4
 temperature: 0.1
 mode: subagent
 readonly: true
